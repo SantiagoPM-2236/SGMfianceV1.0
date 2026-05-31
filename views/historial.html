@@ -1,0 +1,36 @@
+<div class="historial-filtro-top card">
+  <h2>Filtrar por rango de fechas</h2>
+  <div class="historial-filtros">
+    <div class="form-group">
+      <label for="filtroDesde">Desde</label>
+      <input type="date" id="filtroDesde" onchange="aplicarFiltroHistorial()">
+    </div>
+    <div class="form-group">
+      <label for="filtroHasta">Hasta</label>
+      <input type="date" id="filtroHasta" onchange="aplicarFiltroHistorial()">
+    </div>
+    <div class="filtro-acciones">
+      <button class="btn-action btn-filtro-limpiar" onclick="limpiarFiltroHistorial()">Limpiar filtro</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Historial de Ingresos</h2>
+  <ul id="listaHistorialIngresos" class="lista-movimientos"></ul>
+
+  <hr class="form-divider">
+  <h3 class="form-section-title">Correcciones de Ingresos</h3>
+  <p class="movimientos-hint">Depósitos eliminados y su motivo.</p>
+  <ul id="listaCorreccionesIngresos" class="lista-movimientos"></ul>
+</div>
+
+<div class="card">
+  <h2>Historial de Gastos</h2>
+  <ul id="listaHistorialGastos" class="lista-movimientos"></ul>
+
+  <hr class="form-divider">
+  <h3 class="form-section-title">Correcciones de Gastos</h3>
+  <p class="movimientos-hint">Gastos eliminados y su motivo.</p>
+  <ul id="listaCorreccionesGastos" class="lista-movimientos"></ul>
+</div>

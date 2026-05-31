@@ -1,0 +1,39 @@
+<div class="dash-pies">
+
+  <div class="card dash-pie-card">
+    <h2>Gastos por Categoría</h2>
+    <div class="pie-container">
+      <canvas id="chartGastos" width="210" height="210"></canvas>
+      <ul id="leyendaGastos" class="pie-leyenda"></ul>
+    </div>
+  </div>
+
+  <div class="card dash-pie-card">
+    <h2>Ingresos por Tipo</h2>
+    <div class="pie-container">
+      <canvas id="chartIngresos" width="210" height="210"></canvas>
+      <ul id="leyendaIngresos" class="pie-leyenda"></ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="card dash-balance-card">
+  <div class="balance-chart-header">
+    <h2>Balance</h2>
+    <div class="balance-controles">
+      <select id="balanceModo" onchange="cambiarModoBalance()">
+        <option value="dias">Últimos 30 días</option>
+        <option value="meses">Últimos 12 meses</option>
+        <option value="rango">Rango de meses</option>
+      </select>
+      <div id="balanceRangoGroup" class="balance-rango-row" style="display:none;">
+        <select id="balanceMesDesde"></select>
+        <span class="rango-sep">—</span>
+        <select id="balanceMesHasta"></select>
+        <button class="btn-action btn-balance-ver" onclick="actualizarGraficoBalance()">Ver</button>
+      </div>
+    </div>
+  </div>
+  <canvas id="chartBalance" height="240" style="width:100%;display:block;"></canvas>
+</div>

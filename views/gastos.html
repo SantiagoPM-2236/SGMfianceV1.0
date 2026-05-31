@@ -1,0 +1,33 @@
+<div class="card">
+  <h2>Registro de Gastos</h2>
+  <div class="form-group">
+    <label for="gastoMonto">Monto</label>
+    <input type="number" id="gastoMonto" placeholder="0.00" min="0">
+  </div>
+  <div class="form-group">
+    <label for="gastoFecha">Fecha</label>
+    <input type="date" id="gastoFecha">
+  </div>
+  <div class="form-group">
+    <label for="gastoTipo">Tipo de Gasto</label>
+    <select id="gastoTipo" onchange="toggleGastoOtros()">
+      <option value="supermercado">Supermercado</option>
+      <option value="combustible">Combustible</option>
+      <option value="servicios">Servicios</option>
+      <option value="salud">Salud</option>
+      <option value="otros">Otros</option>
+    </select>
+  </div>
+  <div class="form-group" id="gastoOtrosGroup" style="display:none;">
+    <label for="gastoOtrosDesc">Descripción del gasto</label>
+    <input type="text" id="gastoOtrosDesc" placeholder="Ej: Ropa, entretenimiento...">
+  </div>
+  <span class="form-error" id="gastoError"></span>
+  <button class="btn-action btn-action-gasto" onclick="agregarGasto()">Registrar Gasto</button>
+</div>
+
+<div class="card">
+  <h2>Gastos Registrados</h2>
+  <p class="movimientos-hint">Elimina un gasto para revertir el monto a la Billetera.</p>
+  <ul id="listaGastos" class="lista-movimientos"></ul>
+</div>

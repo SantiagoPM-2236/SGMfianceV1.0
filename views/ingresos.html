@@ -1,0 +1,88 @@
+<div class="card">
+  <h2>Cuenta</h2>
+  <div class="cuenta-row">
+    <div class="cuenta-item">
+      <span class="cuenta-label">Ahorro</span>
+      <p class="monto-grande" id="cuentaAhorroTotal">₡0</p>
+    </div>
+    <div class="cuenta-item">
+      <span class="cuenta-label">Colones</span>
+      <p class="monto-grande" id="cuentaColonesTotal">₡0</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Movimiento</h2>
+  <div class="form-group">
+    <label for="depositoMonto">Monto</label>
+    <input type="number" id="depositoMonto" placeholder="0.00" min="0">
+  </div>
+  <div class="form-group">
+    <label for="depositoFecha">Fecha</label>
+    <input type="date" id="depositoFecha">
+  </div>
+  <div class="form-group">
+    <label for="depositoOrigen">Origen</label>
+    <input type="text" id="depositoOrigen" placeholder="Ej: Salario, Freelance...">
+  </div>
+  <div class="form-group">
+    <label for="depositoDestino">Destino</label>
+    <select id="depositoDestino">
+      <option value="ahorro">Cuenta Ahorro</option>
+      <option value="colones">Cuenta Colones</option>
+    </select>
+  </div>
+  <button class="btn-action" onclick="depositar()">Depositar</button>
+</div>
+
+<div class="card">
+  <h2>Billetera</h2>
+  <p class="monto-grande billetera-monto" id="billeteraTotal">₡0</p>
+
+  <h3 class="form-section-title">Retirar de Cuenta</h3>
+  <div class="form-group">
+    <label for="retiroMonto">Monto</label>
+    <input type="number" id="retiroMonto" placeholder="0.00" min="0">
+  </div>
+  <div class="form-group">
+    <label for="retiroFecha">Fecha</label>
+    <input type="date" id="retiroFecha">
+  </div>
+  <div class="form-group">
+    <label for="retiroOrigen">Sustraer de</label>
+    <select id="retiroOrigen">
+      <option value="ahorro">Cuenta Ahorro</option>
+      <option value="colones">Cuenta Colones</option>
+    </select>
+  </div>
+  <span class="form-error" id="retiroError"></span>
+  <button class="btn-action btn-action-billetera" onclick="retirarABilletera()">Retirar a Billetera</button>
+
+  <hr class="form-divider">
+
+  <h3 class="form-section-title">Devolver a Cuenta</h3>
+  <div class="form-group">
+    <label for="devolucionMonto">Monto</label>
+    <input type="number" id="devolucionMonto" placeholder="0.00" min="0">
+  </div>
+  <div class="form-group">
+    <label for="devolucionFecha">Fecha</label>
+    <input type="date" id="devolucionFecha">
+  </div>
+  <div class="form-group">
+    <label for="devolucionDestino">Devolver a</label>
+    <select id="devolucionDestino">
+      <option value="ahorro">Cuenta Ahorro</option>
+      <option value="colones">Cuenta Colones</option>
+    </select>
+  </div>
+  <span class="form-error" id="devolucionError"></span>
+  <button class="btn-action btn-action-devolucion" onclick="devolverACuenta()">Devolver a Cuenta</button>
+</div>
+
+<div class="card">
+  <h2>Corregir Movimiento</h2>
+  <p class="movimientos-hint">Elimina un depósito para revertir el monto de la cuenta correspondiente.</p>
+  <ul id="listaMovimientos" class="lista-movimientos"></ul>
+</div>
